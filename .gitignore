@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.npm-cache/
+.npmrc
+
+qa-screenshots/
+audits/
+design-qa.md
+AGENTS.md
+
+.DS_Store
+*.log
