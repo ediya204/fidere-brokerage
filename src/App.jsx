@@ -6,6 +6,7 @@ import {
   Button,
   Card,
   CardContent,
+  Checkbox,
   Chip,
   Container,
   CssBaseline,
@@ -14,11 +15,15 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  FormControlLabel,
   GlobalStyles,
   IconButton,
   MenuItem,
   Paper,
   Stack,
+  Step,
+  StepLabel,
+  Stepper,
   Table,
   TableBody,
   TableCell,
@@ -45,6 +50,7 @@ import LanguageOutlinedIcon from "@mui/icons-material/LanguageOutlined";
 import PaidOutlinedIcon from "@mui/icons-material/PaidOutlined";
 import PlaylistAddCheckCircleOutlinedIcon from "@mui/icons-material/PlaylistAddCheckCircleOutlined";
 import ShowChartRoundedIcon from "@mui/icons-material/ShowChartRounded";
+import UploadFileOutlinedIcon from "@mui/icons-material/UploadFileOutlined";
 
 const materioTokens = {
   colors: {
@@ -1043,9 +1049,33 @@ function statusChipSx(status) {
   return colorMap[status] || colorMap["处理中"];
 }
 
+const openingSteps = ["确认开户费用", "上传资料", "提交审核"];
+
+const openingDocuments = [
+  { id: "identity", title: "身份证明", description: "护照或身份证等有效身份证明文件" },
+  { id: "address", title: "地址证明", description: "近三个月银行账单、水电账单或地址证明文件" },
+  { id: "authorization", title: "开户授权文件", description: "签署后的券商开户授权或相关声明文件" },
+];
+
 function OpeningPage({ broker, onBack }) {
+  const [activeStep, setActiveStep] = useState(0);
+  const [uploadedDocs, setUploadedDocs] = useState({});
+  const [submitted, setSubmitted] = useState(false);
+  const [feeConfirmed, setFeeConfirmed] = useState(false);
+  const accountType = "Individual Account";
+  const processingTime = "3-7 个工作日";
+  const openingFee = "100.00 USD";
+
+  const handleUpload = (documentId, fileList) => {
+    const file = fileList?.[0];
+    if (!file) return;
+    setUploadedDocs((current) => ({ ...current, [documentId]: file.name }));
+  };
+
+  const uploadedCount = Object.keys(uploadedDocs).length;
+
   return (
-    <Container maxWidth="md" sx={{ py: { xs: 3, md: 6 } }}>
+    <Container maxWidth="lg" sx={{ py: { xs: 2.5, md: 4 } }}>
       <Button
         variant="outlined"
         color="secondary"
@@ -1056,26 +1086,301 @@ function OpeningPage({ broker, onBack }) {
         返回投资账户
       </Button>
 
-      <Card>
-        <CardContent sx={{ p: { xs: 3, md: 5 } }}>
-          <Stack spacing={2.5} alignItems="flex-start">
-            <BrokerLogo broker={broker} size={56} />
-            <Box>
-              <Typography variant="overline" color="primary">
-                Open Brokerage Account
-              </Typography>
-              <Typography variant="h4">{broker.name}</Typography>
-            </Box>
-            <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 640 }}>
-              这里是开户流程的新页面入口。当前 demo 只展示入口跳转关系，后续可以在这里承接完整开户步骤。
-            </Typography>
-            <Button variant="contained" onClick={onBack}>
-              返回列表
-            </Button>
-          </Stack>
-        </CardContent>
-      </Card>
+      <Stack spacing={2}>
+        <Card>
+          <CardContent sx={{ p: { xs: 2, md: 2.5 } }}>
+            <Stepper
+              activeStep={activeStep}
+              alternativeLabel
+              sx={{
+                "& .MuiStepLabel-label": {
+                  mt: 0.75,
+                  fontSize: "0.8125rem",
+                  fontWeight: 600,
+                },
+                "& .MuiStepIcon-root": {
+                  fontSize: 24,
+                },
+                "& .MuiStepIcon-root.Mui-active, & .MuiStepIcon-root.Mui-completed": {
+                  color: "primary.main",
+                },
+              }}
+            >
+              {openingSteps.map((label) => (
+                <Step key={label}>
+                  <StepLabel>{label}</StepLabel>
+                </Step>
+              ))}
+            </Stepper>
+          </CardContent>
+        </Card>
+
+        {activeStep === 0 && (
+          <Card>
+            <CardContent sx={{ p: { xs: 2.25, md: 3 } }}>
+              <Stack spacing={2.4}>
+                <Stack
+                  direction={{ xs: "column", sm: "row" }}
+                  spacing={1.6}
+                  alignItems={{ xs: "flex-start", sm: "center" }}
+                  justifyContent="space-between"
+                >
+                  <Stack direction="row" spacing={1.5} alignItems="center">
+                    <BrokerLogo broker={broker} size={46} />
+                    <Box>
+                      <Typography variant="overline" color="primary">
+                        BROKERAGE ONBOARDING
+                      </Typography>
+                      <Typography variant="h4">确认开户费用</Typography>
+                    </Box>
+                  </Stack>
+                  <Chip label="第一步" color="primary" size="small" />
+                </Stack>
+
+                <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 720 }}>
+                  请核对已选择券商与本次开户行政收费，确认后进入资料上传步骤。
+                </Typography>
+
+                <Box
+                  sx={{
+                    display: "grid",
+                    gridTemplateColumns: { xs: "1fr", md: "repeat(2, minmax(0, 1fr))" },
+                    gap: 1.25,
+                  }}
+                >
+                  <OpeningInfoItem label="已选择券商" value={broker.name} logo={broker} />
+                  <OpeningInfoItem label="账户类型" value={accountType} />
+                  <OpeningInfoItem label="预计处理时间" value={processingTime} />
+                  <OpeningInfoItem label="开户费用" value={openingFee} emphasized />
+                </Box>
+
+                <Box
+                  sx={{
+                    px: 1.5,
+                    py: 1.25,
+                    border: "1px solid",
+                    borderColor: "divider",
+                    borderRadius: 1,
+                    bgcolor: materioTokens.colors.surfaceTint,
+                  }}
+                >
+                  <Typography variant="body2" color="text.secondary">
+                    该费用为一次性行政处理费用，不包含后续交易佣金、平台费或第三方费用。
+                  </Typography>
+                </Box>
+
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      size="small"
+                      checked={feeConfirmed}
+                      onChange={(event) => setFeeConfirmed(event.target.checked)}
+                    />
+                  }
+                  label="我已阅读并确认开户费用及相关说明，理解该费用为一次性行政收费。"
+                  sx={{
+                    alignItems: "flex-start",
+                    m: 0,
+                    color: "text.secondary",
+                    "& .MuiCheckbox-root": {
+                      mt: -0.35,
+                      ml: -0.5,
+                    },
+                    "& .MuiFormControlLabel-label": {
+                      fontSize: "0.8125rem",
+                      lineHeight: 1.45,
+                    },
+                  }}
+                />
+
+                <Stack direction={{ xs: "column", sm: "row" }} spacing={1.2} justifyContent="flex-end">
+                  <Button variant="outlined" color="secondary" onClick={onBack}>
+                    返回选择券商
+                  </Button>
+                  <Button
+                    variant="contained"
+                    endIcon={<ArrowForwardIosRoundedIcon />}
+                    onClick={() => setActiveStep(1)}
+                    disabled={!feeConfirmed}
+                  >
+                    确认并上传资料
+                  </Button>
+                </Stack>
+              </Stack>
+            </CardContent>
+          </Card>
+        )}
+
+        {activeStep === 1 && (
+          <Card>
+            <CardContent sx={{ p: { xs: 2.25, md: 3 } }}>
+              <Stack spacing={2.25}>
+                <Box>
+                  <Typography variant="h4">上传资料</Typography>
+                  <Typography variant="body1" color="text.secondary" sx={{ mt: 0.5 }}>
+                    请上传开户所需资料，文件会随开户申请一起提交给内部审核。
+                  </Typography>
+                </Box>
+
+                <Stack spacing={1.25}>
+                  {openingDocuments.map((document) => (
+                    <DocumentUploadRow
+                      key={document.id}
+                      document={document}
+                      fileName={uploadedDocs[document.id]}
+                      onUpload={handleUpload}
+                    />
+                  ))}
+                </Stack>
+
+                <Stack direction={{ xs: "column", sm: "row" }} spacing={1.2} justifyContent="space-between">
+                  <Typography variant="body2" color="text.secondary" sx={{ alignSelf: "center" }}>
+                    已上传 {uploadedCount} / {openingDocuments.length} 项资料
+                  </Typography>
+                  <Stack direction={{ xs: "column", sm: "row" }} spacing={1.2}>
+                    <Button variant="outlined" color="secondary" onClick={() => setActiveStep(0)}>
+                      上一步
+                    </Button>
+                    <Button variant="contained" endIcon={<ArrowForwardIosRoundedIcon />} onClick={() => setActiveStep(2)}>
+                      继续提交审核
+                    </Button>
+                  </Stack>
+                </Stack>
+              </Stack>
+            </CardContent>
+          </Card>
+        )}
+
+        {activeStep === 2 && (
+          <Card>
+            <CardContent sx={{ p: { xs: 2.25, md: 3 } }}>
+              <Stack spacing={2.25}>
+                <Box>
+                  <Typography variant="h4">提交审核</Typography>
+                  <Typography variant="body1" color="text.secondary" sx={{ mt: 0.5 }}>
+                    请确认开户申请信息无误，提交后将进入内部审核流程。
+                  </Typography>
+                </Box>
+
+                <Box
+                  sx={{
+                    display: "grid",
+                    gridTemplateColumns: { xs: "1fr", md: "repeat(3, minmax(0, 1fr))" },
+                    gap: 1.25,
+                  }}
+                >
+                  <OpeningInfoItem label="券商" value={broker.name} />
+                  <OpeningInfoItem label="开户费用" value={openingFee} emphasized />
+                  <OpeningInfoItem label="资料状态" value={`已上传 ${uploadedCount} 项`} />
+                </Box>
+
+                {submitted && (
+                  <Box
+                    sx={{
+                      px: 1.5,
+                      py: 1.25,
+                      border: "1px solid",
+                      borderColor: "success.main",
+                      borderRadius: 1,
+                      bgcolor: materioTokens.colors.successSoft,
+                    }}
+                  >
+                    <Typography variant="subtitle2" color="success.main">
+                      开户申请已提交审核
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary" sx={{ mt: 0.35 }}>
+                      预计处理时间为 {processingTime}，审核结果会在账户页面更新。
+                    </Typography>
+                  </Box>
+                )}
+
+                <Stack direction={{ xs: "column", sm: "row" }} spacing={1.2} justifyContent="flex-end">
+                  <Button variant="outlined" color="secondary" onClick={() => setActiveStep(1)} disabled={submitted}>
+                    上一步
+                  </Button>
+                  <Button variant="contained" onClick={() => setSubmitted(true)} disabled={submitted}>
+                    提交审核
+                  </Button>
+                </Stack>
+              </Stack>
+            </CardContent>
+          </Card>
+        )}
+      </Stack>
     </Container>
+  );
+}
+
+function OpeningInfoItem({ label, value, emphasized = false, logo }) {
+  return (
+    <Box
+      sx={{
+        minHeight: 64,
+        px: 1.5,
+        py: 1.15,
+        border: "1px solid",
+        borderColor: emphasized ? "primary.main" : "divider",
+        borderRadius: 1,
+        bgcolor: emphasized ? materioTokens.colors.primarySoft : materioTokens.colors.surfaceTint,
+      }}
+    >
+      <Typography variant="caption" color="text.secondary">
+        {label}
+      </Typography>
+      <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 0.4 }}>
+        {logo && <BrokerLogo broker={logo} size={24} />}
+        <Typography variant="subtitle1" color={emphasized ? "primary.main" : "text.primary"}>
+          {value}
+        </Typography>
+      </Stack>
+    </Box>
+  );
+}
+
+function DocumentUploadRow({ document, fileName, onUpload }) {
+  return (
+    <Box
+      sx={{
+        display: "grid",
+        gridTemplateColumns: { xs: "1fr", sm: "1fr auto" },
+        gap: 1.25,
+        alignItems: "center",
+        px: 1.5,
+        py: 1.2,
+        border: "1px solid",
+        borderColor: fileName ? "primary.main" : "divider",
+        borderRadius: 1,
+        bgcolor: fileName ? materioTokens.colors.primarySoft : materioTokens.colors.surfaceTint,
+      }}
+    >
+      <Stack direction="row" spacing={1.2} alignItems="center">
+        <Box
+          sx={{
+            width: 34,
+            height: 34,
+            display: "grid",
+            placeItems: "center",
+            borderRadius: 1,
+            bgcolor: "background.paper",
+            color: "primary.main",
+            border: "1px solid",
+            borderColor: "divider",
+          }}
+        >
+          <UploadFileOutlinedIcon sx={{ fontSize: 19 }} />
+        </Box>
+        <Box sx={{ minWidth: 0 }}>
+          <Typography variant="subtitle2">{document.title}</Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.2 }}>
+            {fileName || document.description}
+          </Typography>
+        </Box>
+      </Stack>
+      <Button variant={fileName ? "outlined" : "contained"} component="label" startIcon={<UploadFileOutlinedIcon />}>
+        {fileName ? "重新上传" : "上传文件"}
+        <input hidden type="file" onChange={(event) => onUpload(document.id, event.target.files)} />
+      </Button>
+    </Box>
   );
 }
 
