@@ -7,6 +7,7 @@ qa-screenshots/
 audits/
 design-qa.md
 AGENTS.md
+.learnings/
 
 .DS_Store
 *.log

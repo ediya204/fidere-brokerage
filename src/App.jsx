@@ -48,37 +48,34 @@ import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
 import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
 import LanguageOutlinedIcon from "@mui/icons-material/LanguageOutlined";
 import PaidOutlinedIcon from "@mui/icons-material/PaidOutlined";
-import PlaylistAddCheckCircleOutlinedIcon from "@mui/icons-material/PlaylistAddCheckCircleOutlined";
 import ShowChartRoundedIcon from "@mui/icons-material/ShowChartRounded";
 import UploadFileOutlinedIcon from "@mui/icons-material/UploadFileOutlined";
 
 const materioTokens = {
   colors: {
-    primary: "#8C57FF",
-    primaryLight: "#A379FF",
-    primaryDark: "#7E4EE6",
+    primary: "#2E64D9",
+    primaryLight: "#5B82E2",
+    primaryDark: "#244FAB",
     secondary: "#8A8D93",
     success: "#56CA00",
     warning: "#FFB400",
     info: "#16B1FF",
     error: "#FF4C51",
-    bodyBg: "#F4F5FA",
+    bodyBg: "#F6F7F9",
     paper: "#FFFFFF",
     textPrimary: "rgba(46, 38, 61, 0.9)",
     textSecondary: "rgba(46, 38, 61, 0.7)",
     textDisabled: "rgba(46, 38, 61, 0.4)",
-    divider: "rgba(46, 38, 61, 0.12)",
-    surfaceTint: "rgba(46, 38, 61, 0.018)",
-    surfaceHover: "rgba(46, 38, 61, 0.04)",
-    primarySoft: "rgba(140, 87, 255, 0.08)",
+    divider: "rgba(46, 38, 61, 0.1)",
+    surfaceTint: "rgba(46, 38, 61, 0.025)",
+    surfaceHover: "rgba(46, 38, 61, 0.045)",
+    primarySoft: "rgba(46, 100, 217, 0.07)",
     successSoft: "rgba(86, 202, 0, 0.12)",
     infoSoft: "rgba(22, 177, 255, 0.12)",
     errorSoft: "rgba(255, 76, 81, 0.12)",
   },
   shadows: {
-    card: "0 6px 18px rgba(46, 38, 61, 0.08)",
-    raised: "0 10px 28px rgba(140, 87, 255, 0.14)",
-    primary: "0 4px 12px rgba(140, 87, 255, 0.32)",
+    raised: "0 4px 14px rgba(46, 38, 61, 0.08)",
   },
 };
 
@@ -123,7 +120,7 @@ const materioTheme = createTheme({
     divider: materioTokens.colors.divider,
   },
   shape: {
-    borderRadius: 6,
+    borderRadius: 8,
   },
   typography: {
     fontFamily:
@@ -131,20 +128,20 @@ const materioTheme = createTheme({
     fontSize: 14,
     h3: {
       fontWeight: 700,
-      fontSize: "2.625rem",
-      lineHeight: 1.18,
+      fontSize: "2rem",
+      lineHeight: 1.25,
       letterSpacing: 0,
     },
     h4: {
       fontWeight: 700,
-      fontSize: "1.625rem",
-      lineHeight: 1.24,
+      fontSize: "1.375rem",
+      lineHeight: 1.3,
       letterSpacing: 0,
     },
     h5: {
       fontWeight: 600,
-      fontSize: "1.25rem",
-      lineHeight: 1.28,
+      fontSize: "1.125rem",
+      lineHeight: 1.35,
       letterSpacing: 0,
     },
     h6: {
@@ -199,7 +196,7 @@ const materioTheme = createTheme({
     MuiCard: {
       styleOverrides: {
         root: {
-          boxShadow: materioTokens.shadows.card,
+          boxShadow: "none",
           border: `1px solid ${materioTokens.colors.divider}`,
         },
       },
@@ -216,7 +213,16 @@ const materioTheme = createTheme({
         root: {
           borderRadius: 6,
           boxShadow: "none",
-          minHeight: 34,
+          minHeight: 36,
+          paddingInline: 14,
+          "&:focus-visible": {
+            outline: `2px solid ${materioTokens.colors.primaryLight}`,
+            outlineOffset: 2,
+          },
+        },
+        contained: {
+          boxShadow: "none",
+          "&:hover": { boxShadow: "none" },
         },
       },
     },
@@ -224,7 +230,8 @@ const materioTheme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: 4,
-          fontWeight: 600,
+          fontWeight: 500,
+          height: 22,
         },
         label: {
           paddingInline: 8,
@@ -246,7 +253,7 @@ const materioTheme = createTheme({
     MuiTableCell: {
       styleOverrides: {
         root: {
-          padding: "9px 16px",
+          padding: "9px 12px",
           fontSize: "0.8125rem",
           borderColor: materioTokens.colors.divider,
         },
@@ -254,6 +261,21 @@ const materioTheme = createTheme({
           color: materioTokens.colors.textSecondary,
           fontWeight: 600,
           backgroundColor: "rgba(46, 38, 61, 0.025)",
+        },
+      },
+    },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: {
+          borderRadius: 6,
+          backgroundColor: materioTokens.colors.paper,
+        },
+      },
+    },
+    MuiDialog: {
+      styleOverrides: {
+        paper: {
+          borderRadius: 8,
         },
       },
     },
@@ -267,7 +289,7 @@ const brokers = [
     description: "适合美股及港股交易的券商账户",
     accountType: "受托人证券账户",
     markets: ["美股", "港股"],
-    fee: "100.0000 USD",
+    fee: "100.00 USD",
     status: "active",
     statusLabel: "Active / 已开通",
     accountNumber: "WB-20260704-001",
@@ -281,7 +303,7 @@ const brokers = [
     description: "适合全球市场交易的券商账户",
     accountType: "受托人证券账户",
     markets: ["美股", "港股", "全球"],
-    fee: "100.0000 USD",
+    fee: "100.00 USD",
     status: "pending",
     statusLabel: "Not Opened / 待开户",
     accountNumber: "",
@@ -293,24 +315,64 @@ const brokers = [
 
 const transferRecords = [
   {
-    id: "TRF-20260702-62e4654f",
-    date: "2026-07-02",
-    type: "入金",
-    source: "FIDERE Trust Account",
-    target: "Webull Brokerage Account",
-    currency: "USD",
-    amount: "22.00",
+    id: "TRF-20260709-e0fdc007",
+    date: "2026-07-09",
+    type: "信托转券商",
+    source: "香港账户",
+    target: "Webull 微牛证券",
+    currency: "CNY",
+    amount: "200.00",
+    transferAmount: "400.00",
+    fee: "200.00",
     status: "处理中",
   },
   {
-    id: "TRF-20260702-d9bf97c1",
-    date: "2026-07-02",
-    type: "入金",
-    source: "FIDERE Trust Account",
-    target: "Webull Brokerage Account",
+    id: "TRF-20260709-3df10607",
+    date: "2026-07-09",
+    type: "信托转券商",
+    source: "美国账户",
+    target: "Webull 微牛证券",
     currency: "USD",
-    amount: "12.00",
+    amount: "60.00",
+    transferAmount: "100.00",
+    fee: "40.00",
+    status: "处理中",
+  },
+  {
+    id: "TRF-20260707-14068a8e",
+    date: "2026-07-07",
+    type: "信托转券商",
+    source: "香港账户",
+    target: "Webull 微牛证券",
+    currency: "USD",
+    amount: "10.00",
+    transferAmount: "10.00",
+    fee: "0.00",
     status: "已完成",
+  },
+  {
+    id: "TRF-20260707-adbbc410",
+    date: "2026-07-07",
+    type: "信托转券商",
+    source: "香港账户",
+    target: "Webull 微牛证券",
+    currency: "USD",
+    amount: "8.00",
+    transferAmount: "8.00",
+    fee: "0.00",
+    status: "处理中",
+  },
+  {
+    id: "TRF-20260707-61d0fe10",
+    date: "2026-07-07",
+    type: "券商转信托",
+    source: "Webull 微牛证券",
+    target: "美国账户",
+    currency: "USD",
+    amount: "6.00",
+    transferAmount: "6.00",
+    fee: "0.00",
+    status: "处理中",
   },
 ];
 
@@ -330,14 +392,13 @@ function BrokerLogo({ broker, size = 46 }) {
     <Avatar
       variant="rounded"
       src={broker.logoUrl}
-      alt=""
+      alt={`${broker.name} Logo`}
       sx={{
         width: size,
         height: size,
         bgcolor: "background.paper",
         border: "1px solid",
         borderColor: "divider",
-        boxShadow: materioTokens.shadows.card,
         "& img": { width: "68%", height: "68%", objectFit: "contain" },
       }}
     />
@@ -356,8 +417,8 @@ function Header() {
         borderColor: "divider",
       }}
     >
-      <Toolbar sx={{ minHeight: 56, px: { xs: 2, md: 3 }, gap: 2 }}>
-        <Typography variant="h6" sx={{ mr: 1 }}>
+      <Toolbar sx={{ minHeight: 54, px: { xs: 2, md: 3 }, gap: { xs: 1.25, sm: 2 } }}>
+        <Typography variant="h6" sx={{ mr: { xs: 0, sm: 1 }, fontWeight: 700 }}>
           FIDERE
         </Typography>
 
@@ -380,18 +441,16 @@ function Header() {
               <Button
                 key={item.label}
                 size="small"
-                variant={item.active ? "contained" : "text"}
+                variant="text"
                 color={item.active ? "primary" : "secondary"}
                 startIcon={<Icon fontSize="small" />}
                 sx={{
                   px: { xs: 1.25, sm: 1.4 },
-                  height: { xs: 36, sm: 32 },
+                  height: 34,
                   minWidth: "auto",
                   whiteSpace: "nowrap",
                   display: { xs: item.active ? "inline-flex" : "none", sm: "inline-flex" },
-                  ...(item.active && {
-                    boxShadow: materioTokens.shadows.primary,
-                  }),
+                  ...(item.active && { bgcolor: materioTokens.colors.primarySoft }),
                 }}
               >
                 {item.label}
@@ -418,20 +477,17 @@ function Header() {
 
 function OpeningHomePage({ onOpenBroker, onStartOpening }) {
   return (
-    <Container maxWidth="md" sx={{ px: { xs: 2, sm: 3 }, py: { xs: 2.5, sm: 4, md: 7 } }}>
+    <Container maxWidth="md" sx={{ px: { xs: 2, sm: 3 }, py: { xs: 2.5, sm: 3.5, md: 5 } }}>
       <Stack
-        spacing={{ xs: 0.8, sm: 1.2 }}
-        alignItems={{ xs: "flex-start", sm: "center" }}
-        textAlign={{ xs: "left", sm: "center" }}
-        sx={{ mb: { xs: 2, sm: 3, md: 4.5 } }}
+        spacing={0.6}
+        alignItems="flex-start"
+        textAlign="left"
+        sx={{ mb: { xs: 2, sm: 2.5 } }}
       >
         <Typography variant="overline" color="primary">
           Brokerage Onboarding
         </Typography>
-        <Typography
-          variant="h3"
-          sx={{ fontSize: { xs: 28, sm: 42, md: 48 } }}
-        >
+        <Typography variant="h3" sx={{ fontSize: { xs: 26, sm: 30 } }}>
           选择开户券商
         </Typography>
         <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 540, px: 0 }}>
@@ -443,7 +499,7 @@ function OpeningHomePage({ onOpenBroker, onStartOpening }) {
         sx={{
           display: "grid",
           gridTemplateColumns: { xs: "1fr", md: "repeat(2, minmax(0, 1fr))" },
-          gap: { xs: 2.2, md: 3 },
+          gap: { xs: 1.5, md: 2 },
           alignItems: "stretch",
         }}
       >
@@ -454,108 +510,54 @@ function OpeningHomePage({ onOpenBroker, onStartOpening }) {
             <Card
               key={broker.id}
               sx={{
-                minHeight: { xs: "auto", md: 390 },
-                borderRadius: 1.25,
+                minHeight: { xs: "auto", md: 280 },
                 borderColor: "divider",
-                boxShadow: materioTokens.shadows.card,
-                transition: "border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease",
+                transition: "border-color 160ms ease, box-shadow 160ms ease",
                 "&:hover": {
                   borderColor: "primary.light",
                   boxShadow: materioTokens.shadows.raised,
-                  transform: { xs: "none", md: "translateY(-2px)" },
                 },
               }}
             >
-              <CardContent sx={{ p: { xs: 2, sm: 4 }, height: "100%" }}>
-                <Stack spacing={{ xs: 1.65, sm: 2.4 }} sx={{ height: "100%" }}>
+              <CardContent
+                sx={{ p: { xs: 2, sm: 2.5 }, height: "100%", "&:last-child": { pb: { xs: 2, sm: 2.5 } } }}
+              >
+                <Stack spacing={1.75} sx={{ height: "100%" }}>
                   <Stack direction="row" spacing={1.5} alignItems="flex-start">
-                    <BrokerLogo broker={broker} size={42} />
+                    <BrokerLogo broker={broker} size={40} />
 
                     <Box sx={{ minWidth: 0, flex: 1 }}>
                       <Typography
                         variant="h5"
-                        sx={{ mb: 0.5, fontSize: { xs: 20, sm: 24 } }}
+                        sx={{ mb: 0.35, fontSize: { xs: 19, sm: 20 } }}
                       >
                         {broker.name}
                       </Typography>
-                      <Typography variant="body1" color="text.secondary" sx={{ mb: 1 }}>
+                      <Typography variant="body2" color="text.secondary">
                         {broker.description}
                       </Typography>
-                      <Typography
-                        variant="caption"
-                        color="text.secondary"
-                        sx={{
-                          display: "block",
-                          mb: 0.75,
-                          fontWeight: 600,
-                        }}
-                      >
-                        可投市场
-                      </Typography>
-                      <Stack direction="row" spacing={0.75} useFlexGap flexWrap="wrap">
-                        {broker.markets.map((market) => (
-                          <Chip
-                            key={market}
-                            label={market}
-                            color="primary"
-                            variant="outlined"
-                            size="small"
-                            sx={{
-                              height: { xs: 24, sm: 24 },
-                              bgcolor: materioTokens.colors.primarySoft,
-                            }}
-                          />
-                        ))}
-                      </Stack>
                     </Box>
+                  </Stack>
+
+                  <Divider />
+
+                  <Stack spacing={1} sx={{ flex: 1 }}>
+                    <BrokerMeta label="账户类型" value={broker.accountType} />
+                    <BrokerMeta label="可投市场" value={broker.markets.join(" / ")} />
+                    <BrokerMeta label="开户费用" value={broker.fee} muted />
                   </Stack>
 
                   <Button
                     fullWidth
-                    size="large"
-                    variant={isDemo ? "contained" : "outlined"}
+                    variant={isDemo ? "outlined" : "contained"}
                     endIcon={<ArrowForwardIosRoundedIcon sx={{ fontSize: 14 }} />}
                     onClick={() =>
                       isDemo ? onOpenBroker(broker.id) : onStartOpening(broker.id)
                     }
-                    sx={{ py: 1.15, minHeight: { xs: 48, sm: 46 } }}
+                    sx={{ minHeight: 40 }}
                   >
-                    {isDemo ? "查看账户 Demo" : "开始开户"}
+                    {isDemo ? "查看账户" : "开始开户"}
                   </Button>
-
-                  <Divider />
-
-                  <Stack spacing={{ xs: 1, sm: 1.25 }} sx={{ mt: "auto" }}>
-                    <FeatureLine>{broker.accountType}</FeatureLine>
-                    <FeatureLine>
-                      {isDemo ? "查看账户信息与资金划转" : "进入独立开户流程"}
-                    </FeatureLine>
-                  </Stack>
-
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      gap: 1,
-                      mt: { xs: 0, sm: 0.5 },
-                      px: { xs: 1.5, sm: 1.5 },
-                      py: { xs: 1.1, sm: 1 },
-                      borderRadius: 1,
-                      bgcolor: "action.hover",
-                    }}
-                  >
-                    <Typography variant="caption" color="text.secondary">
-                      开户费用
-                    </Typography>
-                    <Typography
-                      variant="body2"
-                      color="text.secondary"
-                      sx={{ fontWeight: 600, whiteSpace: "nowrap" }}
-                    >
-                      {broker.fee}
-                    </Typography>
-                  </Box>
                 </Stack>
               </CardContent>
             </Card>
@@ -566,12 +568,14 @@ function OpeningHomePage({ onOpenBroker, onStartOpening }) {
   );
 }
 
-function FeatureLine({ children }) {
+function BrokerMeta({ label, value, muted = false }) {
   return (
-    <Stack direction="row" spacing={1.2} alignItems="center">
-      <PlaylistAddCheckCircleOutlinedIcon color="primary" sx={{ fontSize: 18 }} />
-      <Typography variant="body2" color="text.secondary">
-        {children}
+    <Stack direction="row" spacing={1.5} alignItems="baseline" justifyContent="space-between">
+      <Typography variant="caption" color="text.secondary">
+        {label}
+      </Typography>
+      <Typography variant="body2" color={muted ? "text.secondary" : "text.primary"} sx={{ fontWeight: 500, textAlign: "right" }}>
+        {value}
       </Typography>
     </Stack>
   );
@@ -619,13 +623,13 @@ function DetailPage({ broker, onBack, onOpenAnother }) {
       : transferRecords.filter((record) => record.status === recordTab);
 
   return (
-    <Container maxWidth="lg" sx={{ py: { xs: 2.25, md: 3.5 } }}>
+    <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3 }, py: { xs: 2, md: 3 } }}>
       <Button
-        variant="outlined"
+        variant="text"
         color="secondary"
         startIcon={<ArrowBackRoundedIcon />}
         onClick={onBack}
-        sx={{ mb: 1.5, px: 1.6 }}
+        sx={{ mb: 1, px: 0.75 }}
       >
         返回投资账户
       </Button>
@@ -633,27 +637,26 @@ function DetailPage({ broker, onBack, onOpenAnother }) {
       <Paper
         elevation={0}
         sx={{
-          p: { xs: 2, md: 2.25 },
-          mb: 2,
+          p: { xs: 1.75, sm: 2 },
+          mb: 1.5,
           border: "1px solid",
           borderColor: "divider",
-          boxShadow: materioTokens.shadows.card,
         }}
       >
         <Stack
-          direction={{ xs: "column", md: "row" }}
+          direction={{ xs: "column", sm: "row" }}
           justifyContent="space-between"
-          alignItems={{ xs: "flex-start", md: "center" }}
-          spacing={1.75}
+          alignItems={{ xs: "stretch", sm: "center" }}
+          spacing={1.5}
         >
           <Stack direction="row" spacing={1.5} alignItems="center" sx={{ minWidth: 0 }}>
-            <BrokerLogo broker={broker} size={44} />
-            <Box>
+            <BrokerLogo broker={broker} size={40} />
+            <Box sx={{ minWidth: 0 }}>
               <Typography variant="overline" color="primary">
                 Brokerage Account
               </Typography>
-              <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap">
-                <Typography variant="h4">
+              <Stack direction="row" spacing={0.8} alignItems="center" useFlexGap flexWrap="wrap">
+                <Typography variant="h4" sx={{ fontSize: { xs: 20, sm: 22 } }}>
                   Webull 微牛证券
                 </Typography>
                 <Chip
@@ -666,28 +669,25 @@ function DetailPage({ broker, onBack, onOpenAnother }) {
                   }}
                 />
               </Stack>
-              <Typography variant="body1" color="text.secondary" sx={{ mt: 0.5 }}>
+              <Typography variant="body2" color="text.secondary" sx={{ mt: 0.35 }}>
                 账户已开通，可查看账户信息并提交资金划转申请。
               </Typography>
             </Box>
           </Stack>
 
-          <Stack
-            spacing={1}
-            alignItems={{ xs: "stretch", md: "flex-end" }}
-            sx={{ width: { xs: "100%", md: "auto" } }}
-          >
-            <Stack
-              direction="row"
-              spacing={1}
-              useFlexGap
-              flexWrap="wrap"
-              justifyContent={{ xs: "flex-start", md: "flex-end" }}
+          <Stack spacing={0.6} alignItems={{ xs: "stretch", sm: "flex-end" }}>
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: { xs: "repeat(2, minmax(0, 1fr))", sm: "auto auto auto" },
+                gap: 0.75,
+                width: { xs: "100%", sm: "auto" },
+              }}
             >
               <Button
                 variant="contained"
                 onClick={() => openTransferDialog("in")}
-                sx={{ minWidth: 76, px: 1.8 }}
+                sx={{ minWidth: 72 }}
               >
                 转入
               </Button>
@@ -695,30 +695,24 @@ function DetailPage({ broker, onBack, onOpenAnother }) {
                 variant="outlined"
                 color="primary"
                 onClick={() => openTransferDialog("out")}
-                sx={{ minWidth: 76, px: 1.8 }}
+                sx={{ minWidth: 72 }}
               >
                 转出
               </Button>
               <Button
-                variant="outlined"
+                variant="text"
                 color="primary"
                 endIcon={<ArrowForwardIosRoundedIcon sx={{ fontSize: 14 }} />}
                 onClick={onOpenAnother}
-                sx={{ px: 1.8 }}
+                sx={{ gridColumn: { xs: "1 / -1", sm: "auto" }, px: 1 }}
               >
                 开通其他券商
               </Button>
-            </Stack>
+            </Box>
             {notice && (
-              <Chip
-                label={notice}
-                size="small"
-                sx={{
-                  alignSelf: { xs: "flex-start", md: "flex-end" },
-                  color: "success.main",
-                  bgcolor: materioTokens.colors.successSoft,
-                }}
-              />
+              <Typography variant="caption" color="success.main" sx={{ textAlign: { sm: "right" } }}>
+                {notice}
+              </Typography>
             )}
           </Stack>
         </Stack>
@@ -730,7 +724,9 @@ function DetailPage({ broker, onBack, onOpenAnother }) {
           sx={{
             display: "grid",
             gridTemplateColumns: { xs: "repeat(2, minmax(0, 1fr))", md: "repeat(3, minmax(0, 1fr))" },
-            gap: { xs: 0.75, md: 0.9 },
+            columnGap: { xs: 1.5, md: 2 },
+            borderTop: "1px solid",
+            borderColor: "divider",
           }}
         >
           {accountInfo.map((item) => (
@@ -745,40 +741,92 @@ function DetailPage({ broker, onBack, onOpenAnother }) {
           onChange={(_, nextValue) => setRecordTab(nextValue)}
           variant="scrollable"
           scrollButtons="auto"
-          sx={{ mb: 1.5 }}
+          sx={{ mb: 0.5, minHeight: 36, borderBottom: "1px solid", borderColor: "divider" }}
         >
           {["全部", "处理中", "已完成", "已拒绝"].map((label) => (
             <Tab key={label} value={label} label={label} />
           ))}
         </Tabs>
-        <TableContainer component={Paper} variant="outlined">
-          <Table size="small" sx={{ minWidth: 920 }}>
+        <TableContainer sx={{ overflowX: "auto", border: "1px solid", borderColor: "divider" }}>
+          <Table
+            size="small"
+            sx={{
+              minWidth: 1080,
+              tableLayout: "fixed",
+              "& .MuiTableCell-root": { borderColor: "divider" },
+            }}
+            aria-label="资金划转记录"
+          >
+            <colgroup>
+              <col style={{ width: 100 }} />
+              <col style={{ width: 106 }} />
+              <col style={{ width: 140 }} />
+              <col style={{ width: 145 }} />
+              <col style={{ width: 60 }} />
+              <col style={{ width: 250 }} />
+              <col style={{ width: 90 }} />
+              <col style={{ width: 190 }} />
+            </colgroup>
             <TableHead>
               <TableRow>
                 {["日期", "类型", "来源账户", "目标账户", "币种", "金额", "状态", "参考编号"].map(
                   (label) => (
-                    <TableCell key={label}>{label}</TableCell>
+                    <TableCell
+                      key={label}
+                      sx={{
+                        py: 1.25,
+                        bgcolor: "rgba(46, 100, 217, 0.025)",
+                        color: "text.secondary",
+                        fontSize: "0.75rem",
+                        fontWeight: 600,
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {label}
+                    </TableCell>
                   ),
                 )}
               </TableRow>
             </TableHead>
             <TableBody>
               {visibleRecords.map((record) => (
-                <TableRow key={record.id} hover>
-                  <TableCell>{record.date}</TableCell>
-                  <TableCell>{record.type}</TableCell>
-                  <TableCell>{record.source}</TableCell>
-                  <TableCell>{record.target}</TableCell>
-                  <TableCell>{record.currency}</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }}>{record.amount}</TableCell>
-                  <TableCell>
+                <TableRow
+                  key={record.id}
+                  hover
+                  sx={{
+                    height: 68,
+                    "&:hover": { bgcolor: "rgba(46, 100, 217, 0.025)" },
+                  }}
+                >
+                  <TableCell sx={{ py: 1.35, whiteSpace: "nowrap" }}>{record.date}</TableCell>
+                  <TableCell sx={{ py: 1.35, fontWeight: 600, whiteSpace: "nowrap" }}>{record.type}</TableCell>
+                  <TableCell sx={{ py: 1.35, whiteSpace: "nowrap" }}>{record.source}</TableCell>
+                  <TableCell sx={{ py: 1.35, whiteSpace: "nowrap" }}>{record.target}</TableCell>
+                  <TableCell sx={{ py: 1.35, whiteSpace: "nowrap" }}>{record.currency}</TableCell>
+                  <TableCell sx={{ py: 1.05 }}>
+                    <Stack spacing={0.25}>
+                      <Typography
+                        variant="subtitle2"
+                        color={record.status === "已完成" ? "success.dark" : "primary.main"}
+                        sx={{ fontWeight: 700, lineHeight: 1.25 }}
+                      >
+                        {record.amount}
+                      </Typography>
+                      <Typography variant="body2" color="text.secondary" sx={{ whiteSpace: "nowrap" }}>
+                        转账金额 {record.transferAmount} / 手续费 {record.fee}
+                      </Typography>
+                    </Stack>
+                  </TableCell>
+                  <TableCell sx={{ py: 1.35 }}>
                     <Chip
                       label={record.status}
                       size="small"
                       sx={statusChipSx(record.status)}
                     />
                   </TableCell>
-                  <TableCell>{record.id}</TableCell>
+                  <TableCell sx={{ py: 1.35, color: "text.secondary", whiteSpace: "nowrap" }}>
+                    {record.id}
+                  </TableCell>
                 </TableRow>
               ))}
               {visibleRecords.length === 0 && (
@@ -808,17 +856,18 @@ function DetailPage({ broker, onBack, onOpenAnother }) {
 
 function SectionCard({ title, description, children, dense = false }) {
   return (
-    <Card sx={{ mb: 2 }}>
-      <CardContent
+    <Paper
+      component="section"
+      elevation={0}
+      sx={{ mb: 1.5, border: "1px solid", borderColor: "divider" }}
+    >
+      <Box
         sx={{
-          p: dense ? { xs: 1.65, md: 1.85 } : { xs: 2, md: 2.25 },
-          "&:last-child": {
-            pb: dense ? { xs: 1.65, md: 1.85 } : { xs: 2, md: 2.25 },
-          },
+          p: dense ? { xs: 1.5, md: 1.75 } : { xs: 1.75, md: 2 },
         }}
       >
-        <Box sx={{ mb: description ? 1.5 : 1.1 }}>
-          <Typography variant="h5">
+        <Box sx={{ mb: description ? 1.1 : 0.75 }}>
+          <Typography variant="h5" sx={{ fontSize: { xs: 17, sm: 18 } }}>
             {title}
           </Typography>
           {description && (
@@ -828,8 +877,8 @@ function SectionCard({ title, description, children, dense = false }) {
           )}
         </Box>
         {children}
-      </CardContent>
-    </Card>
+      </Box>
+    </Paper>
   );
 }
 
@@ -858,12 +907,11 @@ function TransferDialog({ broker, open, type, form, onChange, onClose, onSubmit 
       maxWidth="sm"
       PaperProps={{
         sx: {
-          borderRadius: 1.25,
-          boxShadow: "0 18px 48px rgba(46, 38, 61, 0.18)",
+          boxShadow: "0 12px 32px rgba(46, 38, 61, 0.14)",
         },
       }}
     >
-      <DialogTitle sx={{ px: { xs: 2, sm: 3 }, pt: { xs: 2.2, sm: 2.5 }, pb: 1 }}>
+      <DialogTitle component="div" sx={{ px: { xs: 2, sm: 3 }, pt: { xs: 2.2, sm: 2.5 }, pb: 1 }}>
         <Typography variant="h5">{title}</Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mt: 0.35 }}>
           {isTransferIn
@@ -902,6 +950,7 @@ function TransferDialog({ broker, open, type, form, onChange, onClose, onSubmit 
             }}
           >
             <TextField
+              size="small"
               label="金额"
               type="number"
               value={form.amount}
@@ -911,6 +960,7 @@ function TransferDialog({ broker, open, type, form, onChange, onClose, onSubmit 
               inputProps={{ min: 0, step: "0.01" }}
             />
             <TextField
+              size="small"
               select
               label="币种"
               value={form.currency}
@@ -928,8 +978,6 @@ function TransferDialog({ broker, open, type, form, onChange, onClose, onSubmit 
             sx={{
               px: 1.5,
               py: 1.15,
-              border: "1px solid",
-              borderColor: "divider",
               borderRadius: 1,
               bgcolor: materioTokens.colors.surfaceTint,
             }}
@@ -983,9 +1031,9 @@ function AccountSummary({ label, value }) {
   return (
     <Box
       sx={{
-        minHeight: 58,
-        px: 1.5,
-        py: 1.15,
+        minHeight: 54,
+        px: 1.25,
+        py: 1,
         border: "1px solid",
         borderColor: "divider",
         borderRadius: 1,
@@ -1007,13 +1055,11 @@ function InfoItem({ label, value, mobileSpan = 1 }) {
     <Box
       sx={{
         gridColumn: { xs: `span ${mobileSpan}`, md: "span 1" },
-        minHeight: { xs: 42, md: 48 },
-        px: { xs: 1.15, md: 1.35 },
-        py: { xs: 0.72, md: 0.9 },
-        border: "1px solid",
+        minHeight: { xs: 50, md: 54 },
+        px: { xs: 0, md: 0.25 },
+        py: { xs: 0.85, md: 1 },
+        borderBottom: "1px solid",
         borderColor: "divider",
-        borderRadius: 1,
-        bgcolor: materioTokens.colors.surfaceTint,
       }}
     >
       <Typography
@@ -1028,7 +1074,7 @@ function InfoItem({ label, value, mobileSpan = 1 }) {
       <Typography
         variant="subtitle2"
         sx={{
-          mt: 0.3,
+          mt: 0.2,
           minWidth: 0,
           overflowWrap: "anywhere",
         }}
@@ -1041,7 +1087,7 @@ function InfoItem({ label, value, mobileSpan = 1 }) {
 
 function statusChipSx(status) {
   const colorMap = {
-    处理中: { color: "info.main", bgcolor: materioTokens.colors.infoSoft },
+    处理中: { color: "primary.main", bgcolor: "rgba(46, 100, 217, 0.1)" },
     已完成: { color: "success.main", bgcolor: materioTokens.colors.successSoft },
     已拒绝: { color: "error.main", bgcolor: materioTokens.colors.errorSoft },
   };
@@ -1062,7 +1108,7 @@ function OpeningPage({ broker, onBack }) {
   const [uploadedDocs, setUploadedDocs] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [feeConfirmed, setFeeConfirmed] = useState(false);
-  const accountType = "Individual Account";
+  const accountType = broker.accountType;
   const processingTime = "3-7 个工作日";
   const openingFee = "100.00 USD";
 
@@ -1073,33 +1119,41 @@ function OpeningPage({ broker, onBack }) {
   };
 
   const uploadedCount = Object.keys(uploadedDocs).length;
+  const uploadComplete = uploadedCount === openingDocuments.length;
 
   return (
-    <Container maxWidth="lg" sx={{ py: { xs: 2.5, md: 4 } }}>
+    <Container maxWidth="md" sx={{ px: { xs: 2, sm: 3 }, py: { xs: 2, md: 3 } }}>
       <Button
-        variant="outlined"
+        variant="text"
         color="secondary"
         startIcon={<ArrowBackRoundedIcon />}
         onClick={onBack}
-        sx={{ mb: 2 }}
+        sx={{ mb: 1, px: 0.75 }}
       >
         返回投资账户
       </Button>
 
-      <Stack spacing={2}>
-        <Card>
-          <CardContent sx={{ p: { xs: 2, md: 2.5 } }}>
+      <Paper elevation={0} sx={{ border: "1px solid", borderColor: "divider", overflow: "hidden" }}>
+        <Box
+          sx={{
+            px: { xs: 1.25, sm: 2.5 },
+            py: { xs: 1.5, sm: 1.75 },
+            borderBottom: "1px solid",
+            borderColor: "divider",
+            bgcolor: materioTokens.colors.surfaceTint,
+          }}
+        >
             <Stepper
               activeStep={activeStep}
               alternativeLabel
               sx={{
                 "& .MuiStepLabel-label": {
-                  mt: 0.75,
-                  fontSize: "0.8125rem",
-                  fontWeight: 600,
+                  mt: 0.5,
+                  fontSize: { xs: "0.6875rem", sm: "0.75rem" },
+                  fontWeight: 500,
                 },
                 "& .MuiStepIcon-root": {
-                  fontSize: 24,
+                  fontSize: 22,
                 },
                 "& .MuiStepIcon-root.Mui-active, & .MuiStepIcon-root.Mui-completed": {
                   color: "primary.main",
@@ -1112,40 +1166,42 @@ function OpeningPage({ broker, onBack }) {
                 </Step>
               ))}
             </Stepper>
-          </CardContent>
-        </Card>
+        </Box>
 
         {activeStep === 0 && (
-          <Card>
-            <CardContent sx={{ p: { xs: 2.25, md: 3 } }}>
-              <Stack spacing={2.4}>
+          <Box sx={{ p: { xs: 2, sm: 2.5 } }}>
+              <Stack spacing={2}>
                 <Stack
-                  direction={{ xs: "column", sm: "row" }}
-                  spacing={1.6}
-                  alignItems={{ xs: "flex-start", sm: "center" }}
+                  direction="row"
+                  spacing={1.25}
+                  alignItems="center"
                   justifyContent="space-between"
                 >
-                  <Stack direction="row" spacing={1.5} alignItems="center">
-                    <BrokerLogo broker={broker} size={46} />
+                  <Stack direction="row" spacing={1.25} alignItems="center">
+                    <BrokerLogo broker={broker} size={38} />
                     <Box>
                       <Typography variant="overline" color="primary">
-                        BROKERAGE ONBOARDING
+                        Brokerage Onboarding
                       </Typography>
                       <Typography variant="h4">确认开户费用</Typography>
                     </Box>
                   </Stack>
-                  <Chip label="第一步" color="primary" size="small" />
+                  <Typography variant="caption" color="text.secondary" sx={{ whiteSpace: "nowrap" }}>
+                    步骤 1 / 3
+                  </Typography>
                 </Stack>
 
-                <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 720 }}>
+                <Typography variant="body2" color="text.secondary">
                   请核对已选择券商与本次开户行政收费，确认后进入资料上传步骤。
                 </Typography>
 
                 <Box
                   sx={{
                     display: "grid",
-                    gridTemplateColumns: { xs: "1fr", md: "repeat(2, minmax(0, 1fr))" },
-                    gap: 1.25,
+                    gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))" },
+                    columnGap: { sm: 2 },
+                    borderTop: "1px solid",
+                    borderColor: "divider",
                   }}
                 >
                   <OpeningInfoItem label="已选择券商" value={broker.name} logo={broker} />
@@ -1154,20 +1210,9 @@ function OpeningPage({ broker, onBack }) {
                   <OpeningInfoItem label="开户费用" value={openingFee} emphasized />
                 </Box>
 
-                <Box
-                  sx={{
-                    px: 1.5,
-                    py: 1.25,
-                    border: "1px solid",
-                    borderColor: "divider",
-                    borderRadius: 1,
-                    bgcolor: materioTokens.colors.surfaceTint,
-                  }}
-                >
-                  <Typography variant="body2" color="text.secondary">
-                    该费用为一次性行政处理费用，不包含后续交易佣金、平台费或第三方费用。
-                  </Typography>
-                </Box>
+                <Typography variant="caption" color="text.secondary">
+                  该费用为一次性行政处理费用，不包含后续交易佣金、平台费或第三方费用。
+                </Typography>
 
                 <FormControlLabel
                   control={
@@ -1193,7 +1238,7 @@ function OpeningPage({ broker, onBack }) {
                   }}
                 />
 
-                <Stack direction={{ xs: "column", sm: "row" }} spacing={1.2} justifyContent="flex-end">
+                <Stack direction={{ xs: "column-reverse", sm: "row" }} spacing={1} justifyContent="flex-end">
                   <Button variant="outlined" color="secondary" onClick={onBack}>
                     返回选择券商
                   </Button>
@@ -1207,66 +1252,84 @@ function OpeningPage({ broker, onBack }) {
                   </Button>
                 </Stack>
               </Stack>
-            </CardContent>
-          </Card>
+          </Box>
         )}
 
         {activeStep === 1 && (
-          <Card>
-            <CardContent sx={{ p: { xs: 2.25, md: 3 } }}>
-              <Stack spacing={2.25}>
-                <Box>
-                  <Typography variant="h4">上传资料</Typography>
-                  <Typography variant="body1" color="text.secondary" sx={{ mt: 0.5 }}>
-                    请上传开户所需资料，文件会随开户申请一起提交给内部审核。
-                  </Typography>
-                </Box>
+          <Box sx={{ p: { xs: 2, sm: 2.5 } }}>
+              <Stack spacing={2}>
+                <Stack direction="row" alignItems="center" justifyContent="space-between">
+                  <Box>
+                    <Typography variant="overline" color="primary">Brokerage Onboarding</Typography>
+                    <Typography variant="h4">上传资料</Typography>
+                  </Box>
+                  <Typography variant="caption" color="text.secondary">步骤 2 / 3</Typography>
+                </Stack>
 
-                <Stack spacing={1.25}>
-                  {openingDocuments.map((document) => (
+                <Typography variant="body2" color="text.secondary">
+                  请上传开户所需资料，文件会随开户申请一起提交给内部审核。
+                </Typography>
+
+                <Box sx={{ borderTop: "1px solid", borderBottom: "1px solid", borderColor: "divider" }}>
+                  {openingDocuments.map((document, index) => (
                     <DocumentUploadRow
                       key={document.id}
                       document={document}
                       fileName={uploadedDocs[document.id]}
                       onUpload={handleUpload}
+                      divider={index < openingDocuments.length - 1}
                     />
                   ))}
-                </Stack>
+                </Box>
 
-                <Stack direction={{ xs: "column", sm: "row" }} spacing={1.2} justifyContent="space-between">
-                  <Typography variant="body2" color="text.secondary" sx={{ alignSelf: "center" }}>
+                <Stack direction={{ xs: "column", sm: "row" }} spacing={1} justifyContent="space-between">
+                  <Typography
+                    variant="body2"
+                    color={uploadComplete ? "success.main" : "text.secondary"}
+                    sx={{ alignSelf: { sm: "center" } }}
+                  >
                     已上传 {uploadedCount} / {openingDocuments.length} 项资料
                   </Typography>
-                  <Stack direction={{ xs: "column", sm: "row" }} spacing={1.2}>
+                  <Stack direction={{ xs: "column-reverse", sm: "row" }} spacing={1}>
                     <Button variant="outlined" color="secondary" onClick={() => setActiveStep(0)}>
                       上一步
                     </Button>
-                    <Button variant="contained" endIcon={<ArrowForwardIosRoundedIcon />} onClick={() => setActiveStep(2)}>
+                    <Button
+                      variant="contained"
+                      endIcon={<ArrowForwardIosRoundedIcon />}
+                      onClick={() => setActiveStep(2)}
+                      disabled={!uploadComplete}
+                    >
                       继续提交审核
                     </Button>
                   </Stack>
                 </Stack>
               </Stack>
-            </CardContent>
-          </Card>
+          </Box>
         )}
 
         {activeStep === 2 && (
-          <Card>
-            <CardContent sx={{ p: { xs: 2.25, md: 3 } }}>
-              <Stack spacing={2.25}>
-                <Box>
-                  <Typography variant="h4">提交审核</Typography>
-                  <Typography variant="body1" color="text.secondary" sx={{ mt: 0.5 }}>
-                    请确认开户申请信息无误，提交后将进入内部审核流程。
-                  </Typography>
-                </Box>
+          <Box sx={{ p: { xs: 2, sm: 2.5 } }}>
+              <Stack spacing={2}>
+                <Stack direction="row" alignItems="center" justifyContent="space-between">
+                  <Box>
+                    <Typography variant="overline" color="primary">Brokerage Onboarding</Typography>
+                    <Typography variant="h4">提交审核</Typography>
+                  </Box>
+                  <Typography variant="caption" color="text.secondary">步骤 3 / 3</Typography>
+                </Stack>
+
+                <Typography variant="body2" color="text.secondary">
+                  请确认开户申请信息无误，提交后将进入内部审核流程。
+                </Typography>
 
                 <Box
                   sx={{
                     display: "grid",
-                    gridTemplateColumns: { xs: "1fr", md: "repeat(3, minmax(0, 1fr))" },
-                    gap: 1.25,
+                    gridTemplateColumns: { xs: "1fr", sm: "repeat(3, minmax(0, 1fr))" },
+                    columnGap: { sm: 2 },
+                    borderTop: "1px solid",
+                    borderColor: "divider",
                   }}
                 >
                   <OpeningInfoItem label="券商" value={broker.name} />
@@ -1279,8 +1342,6 @@ function OpeningPage({ broker, onBack }) {
                     sx={{
                       px: 1.5,
                       py: 1.25,
-                      border: "1px solid",
-                      borderColor: "success.main",
                       borderRadius: 1,
                       bgcolor: materioTokens.colors.successSoft,
                     }}
@@ -1294,7 +1355,7 @@ function OpeningPage({ broker, onBack }) {
                   </Box>
                 )}
 
-                <Stack direction={{ xs: "column", sm: "row" }} spacing={1.2} justifyContent="flex-end">
+                <Stack direction={{ xs: "column-reverse", sm: "row" }} spacing={1} justifyContent="flex-end">
                   <Button variant="outlined" color="secondary" onClick={() => setActiveStep(1)} disabled={submitted}>
                     上一步
                   </Button>
@@ -1303,10 +1364,9 @@ function OpeningPage({ broker, onBack }) {
                   </Button>
                 </Stack>
               </Stack>
-            </CardContent>
-          </Card>
+          </Box>
         )}
-      </Stack>
+      </Paper>
     </Container>
   );
 }
@@ -1315,21 +1375,18 @@ function OpeningInfoItem({ label, value, emphasized = false, logo }) {
   return (
     <Box
       sx={{
-        minHeight: 64,
-        px: 1.5,
-        py: 1.15,
-        border: "1px solid",
-        borderColor: emphasized ? "primary.main" : "divider",
-        borderRadius: 1,
-        bgcolor: emphasized ? materioTokens.colors.primarySoft : materioTokens.colors.surfaceTint,
+        minHeight: 58,
+        py: 1,
+        borderBottom: "1px solid",
+        borderColor: "divider",
       }}
     >
       <Typography variant="caption" color="text.secondary">
         {label}
       </Typography>
-      <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 0.4 }}>
+      <Stack direction="row" spacing={0.8} alignItems="center" sx={{ mt: 0.25 }}>
         {logo && <BrokerLogo broker={logo} size={24} />}
-        <Typography variant="subtitle1" color={emphasized ? "primary.main" : "text.primary"}>
+        <Typography variant="subtitle2" color="text.primary" sx={{ fontWeight: emphasized ? 600 : 500 }}>
           {value}
         </Typography>
       </Stack>
@@ -1337,20 +1394,17 @@ function OpeningInfoItem({ label, value, emphasized = false, logo }) {
   );
 }
 
-function DocumentUploadRow({ document, fileName, onUpload }) {
+function DocumentUploadRow({ document, fileName, onUpload, divider }) {
   return (
     <Box
       sx={{
         display: "grid",
         gridTemplateColumns: { xs: "1fr", sm: "1fr auto" },
-        gap: 1.25,
+        gap: 1,
         alignItems: "center",
-        px: 1.5,
-        py: 1.2,
-        border: "1px solid",
-        borderColor: fileName ? "primary.main" : "divider",
-        borderRadius: 1,
-        bgcolor: fileName ? materioTokens.colors.primarySoft : materioTokens.colors.surfaceTint,
+        py: 1.15,
+        borderBottom: divider ? "1px solid" : "none",
+        borderColor: "divider",
       }}
     >
       <Stack direction="row" spacing={1.2} alignItems="center">
@@ -1361,10 +1415,8 @@ function DocumentUploadRow({ document, fileName, onUpload }) {
             display: "grid",
             placeItems: "center",
             borderRadius: 1,
-            bgcolor: "background.paper",
-            color: "primary.main",
-            border: "1px solid",
-            borderColor: "divider",
+            bgcolor: fileName ? materioTokens.colors.primarySoft : materioTokens.colors.surfaceTint,
+            color: fileName ? "success.main" : "text.secondary",
           }}
         >
           <UploadFileOutlinedIcon sx={{ fontSize: 19 }} />
@@ -1376,7 +1428,7 @@ function DocumentUploadRow({ document, fileName, onUpload }) {
           </Typography>
         </Box>
       </Stack>
-      <Button variant={fileName ? "outlined" : "contained"} component="label" startIcon={<UploadFileOutlinedIcon />}>
+      <Button size="small" variant="outlined" component="label" startIcon={<UploadFileOutlinedIcon />}>
         {fileName ? "重新上传" : "上传文件"}
         <input hidden type="file" onChange={(event) => onUpload(document.id, event.target.files)} />
       </Button>
@@ -1433,10 +1485,10 @@ export function App() {
       <GlobalStyles
         styles={{
           body: {
-            background: `radial-gradient(circle at 50% 0%, ${materioTokens.colors.primarySoft}, transparent 28%), ${materioTokens.colors.bodyBg}`,
+            backgroundColor: materioTokens.colors.bodyBg,
           },
           "::selection": {
-            backgroundColor: "rgba(140, 87, 255, 0.18)",
+            backgroundColor: "rgba(46, 100, 217, 0.18)",
           },
         }}
       />
